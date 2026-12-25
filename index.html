@@ -18,7 +18,7 @@
       margin: 0;
       min-height: 100vh;
       overflow: hidden;
-      font-family: "Segoe UI", Arial, sans-serif;
+      font-family: Georgia, "Times New Roman", serif;
       color: var(--ink);
       background:
         radial-gradient(ellipse at 12% 18%, rgba(255,255,255,.9), transparent 34%),
@@ -102,6 +102,24 @@
       bottom: 8px;
       left: 8px;
       animation-delay: -4s;
+    }
+
+    .card-heart {
+      position: absolute;
+      z-index: 0;
+      top: 50%;
+      left: 50%;
+      color: #e75b78;
+      font-size: clamp(110px, 24vw, 220px);
+      line-height: 1;
+      opacity: .16;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      animation: heartPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes heartPulse {
+      50% { transform: translate(-50%, -50%) scale(1.08); }
     }
 
     @keyframes floralSway {
@@ -262,7 +280,43 @@
       100% { opacity: 1; transform: scale(1) rotate(0); }
     }
 
-    .page { display: none; position: relative; z-index: 1; }
+    .page {
+      display: none;
+      position: relative;
+      z-index: 1;
+      isolation: isolate;
+    }
+
+    .page::before,
+    .page::after {
+      position: absolute;
+      z-index: -1;
+      color: #d987a7;
+      opacity: .42;
+      font-size: clamp(36px, 7vw, 58px);
+      line-height: 1;
+      pointer-events: none;
+      text-shadow: 0 2px 8px rgba(128, 100, 154, .22);
+      animation: pageFlowerDrift 5s ease-in-out infinite alternate;
+    }
+
+    .page::before {
+      content: "✿";
+      top: 3%;
+      right: 2%;
+    }
+
+    .page::after {
+      content: "❀";
+      bottom: 3%;
+      left: 2%;
+      animation-delay: -2.5s;
+    }
+
+    @keyframes pageFlowerDrift {
+      to { transform: translateY(8px) rotate(18deg); }
+    }
+
     .page.active { display: block; animation: enter 0.55s cubic-bezier(.2,.8,.2,1); }
 
     @keyframes enter {
@@ -390,38 +444,77 @@
     }
 
     .gallery-profile {
+      width: min(340px, 100%);
       display: grid;
       justify-items: center;
       gap: 14px;
-      margin: 28px auto 8px;
+      margin: 24px auto 8px;
+      padding: 22px 18px 18px;
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(250,239,247,.82));
+      box-shadow: 0 18px 42px rgba(73, 52, 95, .15), inset 0 1px 0 #fff;
+    }
+
+    .gallery-badge {
+      background: linear-gradient(110deg, #f8d8df, #e8ddf5);
+      color: #72547e;
+      letter-spacing: 1.8px;
+    }
+
+    .profile-photo-ring {
+      padding: 5px;
+      border-radius: 50%;
+      background: conic-gradient(from 220deg, #f7bd78, #f0789a, #a777c5, #f7bd78);
+      box-shadow: 0 0 0 3px rgba(255,255,255,.8), 0 12px 28px rgba(128, 100, 154, .22);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .gallery-profile:hover .profile-photo-ring {
+      transform: translateY(-3px) rotate(3deg);
+      box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 16px 34px rgba(128, 100, 154, .3);
     }
 
     .profile-photo {
-      width: clamp(150px, 42vw, 220px);
+      display: block;
+      width: clamp(148px, 38vw, 188px);
       aspect-ratio: 1;
+      border: 5px solid #fff;
+      border-radius: 50%;
+      object-fit: cover;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.82), transparent 28%),
+        linear-gradient(145deg, #f4dce6, #d8c8e8 55%, #cbd9d1);
+      color: #594769;
+    }
+
+    .profile-photo[role="img"] {
       display: grid;
       place-content: center;
       gap: 8px;
-      border: 7px solid #fff;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(255,255,255,.82), transparent 28%),
-        linear-gradient(145deg, #d9c8e5, #bccbc5);
-      box-shadow: 0 12px 32px rgba(63, 51, 75, .2), 0 0 0 2px rgba(128, 100, 154, .22);
-      color: #594769;
       font-size: 34px;
     }
 
     .profile-photo small {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: .3px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      letter-spacing: .4px;
     }
 
     .gallery-profile h2 {
       margin: 0;
-      color: var(--ink);
-      font: 600 clamp(24px, 6vw, 32px) Georgia, serif;
+      color: #49364f;
+      font: 600 clamp(26px, 6vw, 34px) Georgia, serif;
+      letter-spacing: -.5px;
+    }
+
+    .gallery-caption {
+      margin: -8px 0 0;
+      color: #886b91;
+      font: italic 15px Georgia, "Times New Roman", serif;
+      letter-spacing: .3px;
     }
 
     .page.active .gallery-profile {
@@ -648,6 +741,7 @@
           <circle cx="98" cy="60" r="2.5" fill="#d9c29d" stroke="none" />
         </g>
       </svg>
+      <div class="card-heart" aria-hidden="true">&#128149;</div>
       <section class="page active" id="home">
         <div class="badge">Today is special</div>
         <h1>Happy Birthday!</h1>
@@ -695,11 +789,17 @@
       </section>
 
       <section class="page" id="gallery">
-        <div class="badge">Snapshots</div>
+        <div class="badge gallery-badge">THE BIRTHDAY EDIT</div>
         <h1 style="font-size:clamp(38px,6vw,58px)">Photo Gallery</h1>
         <div class="gallery-profile">
-          <img class="profile-photo" src="birthday.jpg" alt="Himanshu">
+          <div class="profile-photo-ring">
+            <div class="profile-photo" role="img" aria-label="Round photo placeholder for Himanshu">
+              <span aria-hidden="true">&#128247;</span>
+              <small>Add one photo</small>
+            </div>
+          </div>
           <h2>Himanshu</h2>
+          <p class="gallery-caption">Pookiee..&#127872;</p>
         </div>
       </section>
 
